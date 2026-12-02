@@ -18,7 +18,7 @@ At build time, `bin/build` resolves a GitHub Release of this repository, then:
 1. Downloads `SHA256SUMS` from that release
 2. Reads the SHA-256 for `exiftool-amd64-glibc`
 3. Downloads the binary and verifies the checksum (hard-fail on mismatch)
-4. Installs it into a CNB layer with `cache = false` (re-download on every build)
+4. L’installe dans une couche CNB marquée `cache = true` ; `bin/build` résout et télécharge malgré tout le binaire à chaque exécution
 
 ### Optional: `BP_EXIFTOOL_MAJOR_VERSION`
 
@@ -59,3 +59,7 @@ exiftool -ver
 ## Deployment
 
 Increment the buildpack version in `buildpack.toml` whenever the buildpack contract changes (layer env, detect/build behaviour, download/resolution logic), so builders do not reuse a stale buildpack artefact.
+
+## Sélection prévue des bibliothèques multimédias
+
+Le comportement prévu de `BP_MTL_OPTIONS` est décrit dans la [spécification produit AB-78048](specs/AB-78048/PRODUCT.md) et la [spécification technique](specs/AB-78048/TECH.md). Ces documents décrivent le comportement cible ; actuellement, le buildpack installe toujours ExifTool sans condition.
